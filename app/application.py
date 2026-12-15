@@ -1,19 +1,23 @@
-"""FastAPI application factory and HTTP routes (backend API only)."""
+"""FastAPI application factory, HTTP routes, and static frontend serving."""
 
 from __future__ import annotations
 
 import hmac
 import os
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Callable, Literal
 
 from fastapi import Depends, FastAPI, Header, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .db import default_db_path
 from .domain import DeskError
 from .service import DeskService
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
 # ----------------------------------------------------------------- request models
@@ -109,6 +113,16 @@ def create_app(
     )
     app = FastAPI(title="Quality Inspection & Scrap Containment Desk", version="1.0.0")
     app.state.service = service
+
+    if STATIC_DIR.is_dir():
+        app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        index_file = STATIC_DIR / "index.html"
+        if not index_file.is_file():
+            raise DeskError(404, "FRONTEND_NOT_FOUND", "Frontend assets are not present")
+        return FileResponse(index_file)
 
     @app.exception_handler(DeskError)
     async def desk_error_handler(request: Request, exc: DeskError) -> JSONResponse:

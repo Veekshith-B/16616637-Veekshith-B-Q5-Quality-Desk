@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality Desk — Unit-2 Inspection &amp; Containment</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d56'/%3E%3Cpath d='M16 5l9 3.5v7.2c0 5.2-3.7 9.6-9 11.3-5.3-1.7-9-6.1-9-11.3V8.5L16 5z' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M11.5 16.2l3 3 6-6.2' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- ============================================================ LOGIN -->
+  <div id="auth-view" class="auth-shell" hidden>
+    <div class="auth-card">
+      <section class="auth-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="34" height="34" fill="none">
+              <path d="M16 4.5l9.5 3.7v7.6c0 5.5-3.9 10.1-9.5 11.9-5.6-1.8-9.5-6.4-9.5-11.9V8.2L16 4.5z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M11 16.3l3.2 3.2L21 12.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="brand-name">Quality Desk</p>
+            <p class="brand-sub">Unit-2 · Inspection &amp; Containment</p>
+          </div>
+        </div>
+        <h1>Keep every part accounted for.</h1>
+        <p class="auth-lead">Record dimensional readings, split suspect material into controlled child lots, and stop quarantined parts before the dispatch dock.</p>
+        <ul class="auth-points">
+          <li>
+            <span class="point-dot point-pass"></span>
+            <div><strong>Instant verdicts</strong><span>PASS, REWORK, or SCRAP from the part specification.</span></div>
+          </li>
+          <li>
+            <span class="point-dot point-warn"></span>
+            <div><strong>Automatic containment</strong><span>Two consecutive SCRAP readings quarantine the open lineage.</span></div>
+          </li>
+          <li>
+            <span class="point-dot point-info"></span>
+            <div><strong>Controlled release</strong><span>Quality Head containment sign-off before dispatch.</span></div>
+          </li>
+        </ul>
+        <p class="auth-foot">LAN-only plant system · Unit-2 Quality Lab</p>
+      </section>
+
+      <section class="auth-form-panel">
+        <div class="auth-form-head">
+          <p class="eyebrow">Secure workstation</p>
+          <h2>Sign in</h2>
+          <p class="muted">Choose your desk role and enter your PIN.</p>
+        </div>
+        <form id="login-form" class="form-stack" novalidate>
+          <label class="field" for="login-user">
+            <span>User</span>
+            <select id="login-user" class="input input-lg" name="user">
+              <option value="Deepa">Deepa — Quality Inspector</option>
+              <option value="Sanjay">Sanjay — Production Lead</option>
+              <option value="Vikram">Vikram — Quality Head</option>
+            </select>
+          </label>
+          <label class="field" for="login-pin">
+            <span>PIN</span>
+            <input id="login-pin" class="input input-lg" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Enter PIN" required>
+          </label>
+          <div id="login-error" class="form-error" role="alert" hidden></div>
+          <button id="login-submit" class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+        </form>
+        <div class="demo-hint">
+          <span class="demo-hint-title">Demo PINs from the brief</span>
+          <span>Deepa <code>1111</code></span>
+          <span>Sanjay <code>2222</code></span>
+          <span>Vikram <code>3333</code></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================================================== APP -->
+  <div id="main-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#/" class="topbar-brand" aria-label="Quality Desk home">
+          <span class="topbar-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M16 4.5l9.5 3.7v7.6c0 5.5-3.9 10.1-9.5 11.9-5.6-1.8-9.5-6.4-9.5-11.9V8.2L16 4.5z" stroke="currentColor" stroke-width="2"/>
+              <path d="M11 16.3l3.2 3.2L21 12.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="topbar-title">
+            <strong>Quality Desk</strong>
+            <small>Unit-2 · Inspection &amp; Containment</small>
+          </span>
+        </a>
+        <nav class="topbar-nav" aria-label="Primary">
+          <a href="#/" id="nav-dashboard" class="nav-link">Production lots</a>
+          <a href="#/dispatch" id="nav-dispatch" class="nav-link">Dispatch gate</a>
+        </nav>
+        <div class="topbar-user">
+          <div class="user-chip">
+            <span class="user-avatar" id="user-avatar">D</span>
+            <span class="user-meta">
+              <strong id="user-name">Deepa</strong>
+              <small id="user-role">Quality Inspector</small>
+            </span>
+          </div>
+          <button id="logout-btn" class="btn btn-topbar" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="container" tabindex="-1"></main>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
